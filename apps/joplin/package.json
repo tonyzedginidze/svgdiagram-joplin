@@ -1,0 +1,13 @@
+{
+  "name": "joplin-plugin-svgdiagram",
+  "version": "0.1.0",
+  "description": "Create and insert SVG diagrams in Joplin notes.",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://svgdiagram.ai/",
+  "repository": { "type": "git", "url": "https://github.com/tonyzedginidze/svgdiagram-joplin.git" },
+  "keywords": ["joplin-plugin", "diagram", "svg", "charts"],
+  "files": ["publish"],
+  "scripts": { "package": "bun scripts/package.js" }
+}
