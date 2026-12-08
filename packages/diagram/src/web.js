@@ -9,3 +9,4 @@ export { centeredBaseline, wrapLines } from "./text/text-blocks.js";
 export { roundCoordinate } from "./layout/coordinates.js";
 export { TextFitError } from "./text/text-fit-error.js";
 export { BROWSER_MAKERS } from './browser/maker-catalog.js';
+export { designMatchesQuery } from "./library/design-search.js";

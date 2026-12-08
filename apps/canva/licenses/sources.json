@@ -2,5 +2,9 @@
   "@stylexjs/stylex@0.19.0": {
     "file": "stylex-0.19.0.txt",
     "source": "https://raw.githubusercontent.com/facebook/stylex/5f51b24444abced04b213726977b9d67339bb26d/LICENSE"
+  },
+  "change-case@5.4.4": {
+    "file": "change-case-5.4.4.txt",
+    "source": "https://github.com/blakeembrey/change-case/blob/change-case%405.4.4/LICENSE"
   }
 }

@@ -1,6 +1,6 @@
 # SVG Diagram for Joplin
 
-Create and insert diagrams into Joplin notes. Free makers run locally. Optional AI generation uses an SVG Diagram Power or Max API key and a diagram credit; the key is not saved.
+Browse SVG Diagram templates, restyle their examples, and insert them into Joplin notes. Templates load from svgdiagram.ai. Optional AI generation uses an SVG Diagram Power or Max API key and a diagram credit; the key is not saved.
 
 ## Build
 

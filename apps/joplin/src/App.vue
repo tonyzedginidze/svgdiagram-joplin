@@ -1,9 +1,8 @@
 <script setup>
 import { ref } from 'vue';
-import Makers from '../../obsidian/src/App.vue';
+import Templates from '../../obsidian/src/App.vue';
 import { cleanSvg, svgDataUrl } from '../../canva/src/svg.js';
 
-const mode = ref('makers');
 const key = ref('');
 const prompt = ref('');
 const svg = ref('');
@@ -17,9 +16,8 @@ async function send(message) {
   return response;
 }
 async function insert(diagram) {
-  message.value = '';
   await send({ type: 'insert', ...diagram });
-  message.value = 'Added to the selected note.';
+  return 'Added to the selected note.';
 }
 async function generate() {
   if (busy.value || !key.value.trim() || prompt.value.trim().length < 3) return;
@@ -30,7 +28,7 @@ async function generate() {
 }
 async function insertGenerated() {
   busy.value = true; error.value = '';
-  try { await insert({ svg: svg.value, name: prompt.value }); }
+  try { message.value = await insert({ svg: svg.value, name: prompt.value }); }
   catch (cause) { error.value = cause.message || 'Could not add the diagram.'; }
   finally { busy.value = false; }
 }
@@ -38,9 +36,7 @@ async function insertGenerated() {
 <template>
   <main class="browser-app">
     <header><h1>SVG Diagram</h1><p>Create a diagram and add it to your note.</p></header>
-    <nav class="sd-tabs" aria-label="Creation method"><button :aria-pressed="mode === 'makers'" @click="mode = 'makers'">Free makers</button><button :aria-pressed="mode === 'ai'" @click="mode = 'ai'">AI generation</button></nav>
-    <Makers v-if="mode === 'makers'" maker-only target="Add the SVG to the selected note" :insert="insert" />
-    <section v-else class="ai-panel">
+    <Templates client="joplin" target="Add the SVG to the selected note" :insert="insert"><template #ai><section class="ai-panel">
       <p>Generate with an SVG Diagram Power or Max API key. Each generation uses a diagram credit.</p>
       <label class="sd-field"><span>API key</span><input v-model="key" type="password" autocomplete="off" /></label>
       <label class="sd-field"><span>Describe your diagram</span><textarea v-model="prompt" maxlength="2000" rows="5" /></label>
@@ -49,6 +45,6 @@ async function insertGenerated() {
       <p v-if="error" role="alert">{{ error }}</p><p v-if="message" role="status">{{ message }}</p>
       <div v-if="svg" class="sd-preview"><img :src="svgDataUrl(svg)" alt="Generated diagram preview" /></div>
       <button v-if="svg" :disabled="busy" @click="insertGenerated">Add to note</button>
-    </section>
+    </section></template></Templates>
   </main>
 </template>

@@ -8,8 +8,8 @@ const base = resolve(import.meta.dirname, '..');
 const web = resolve(base, '../web/app');
 const output = resolve(base, '.data/app');
 const licenseSources = await Bun.file(resolve(base, 'licenses/sources.json')).json();
-export async function bundleApp({ entry = resolve(base, 'src/main.js'), outputDirectory = output, aliases = {}, globalName = 'SVGDiagramCanva', translations = messages, format = 'iife', external = [], scriptFile = 'app.js', cssFile = null } = {}) {
-const result = await build({ root: base, configFile: false, define: { 'process.env.NODE_ENV': JSON.stringify('production') }, plugins: [{ name: 'shared-maker-imports', enforce: 'pre', transform(source, id) {
+export async function bundleApp({ entry = resolve(base, 'src/main.js'), outputDirectory = output, aliases = {}, define = {}, globalName = 'SVGDiagramCanva', translations = messages, format = 'iife', external = [], scriptFile = 'app.js', cssFile = null } = {}) {
+const result = await build({ root: base, configFile: false, define: { 'process.env.NODE_ENV': JSON.stringify('production'), ...define }, plugins: [{ name: 'shared-maker-imports', enforce: 'pre', transform(source, id) {
   if (!id.startsWith(web) || !id.endsWith('.vue')) return;
   const names = [...new Set([...source.matchAll(/<FeaturesTools(\w+)/g)].map(match => match[1]))];
   return source.replace('<script setup>', `<script setup>\nimport { computed } from 'vue';\n${names.map(name => `import FeaturesTools${name} from '${web}/components/features/tools/${name}.vue';`).join('\n')}`);
